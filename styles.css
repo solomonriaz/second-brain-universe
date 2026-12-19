@@ -1,0 +1,30 @@
+/* Dark Obsidian chrome around the map (kept from Second Brain Universe 1.0). */
+body.second-brain-enabled {
+  --background-primary: #08090b;
+  --background-primary-alt: #0c0d10;
+  --background-secondary: #0e0f12;
+  --background-secondary-alt: #090a0c;
+  --background-modifier-border: #25262b;
+  --background-modifier-hover: #202126;
+  --titlebar-background: #0d0e10;
+  --titlebar-background-focused: #0d0e10;
+  --tab-container-background: #0d0e10;
+  --tab-background-active: #15161a;
+  --ribbon-background: #0d0e10;
+  --text-normal: #e9e9ec;
+  --text-muted: #9698a2;
+  --text-faint: #686b75;
+  --text-accent: #d8ba83;
+  --text-accent-hover: #f4d9a8;
+  --interactive-accent: #a88a55;
+  --interactive-accent-hover: #c4a56d;
+  --color-accent: #c3a372;
+  --link-color: #d8ba83;
+  --link-color-hover: #f4d9a8;
+  --nav-item-color-active: #edd9b4;
+  --nav-item-background-active: #252118;
+}
+/* The map fills its tab edge to edge. */
+.workspace-leaf-content[data-type="second-brain-universe"] .view-header { display: none; }
+.workspace-leaf-content[data-type="second-brain-universe"] .view-content { padding: 0; overflow: hidden; background: #030303; }
+.sbu-frame { display: block; width: 100%; height: 100%; border: 0; background: #030303; }
