@@ -274,7 +274,7 @@ async function buildGraph(app, markdownit, {owner, max}) {
         if (path) target = lookup(posix.normalize(posix.join(posix.dirname(env.rel), path)));
       } catch { /* bad escape: leave as plain link */ }
     }
-    if (target !== undefined) {
+    if (notes[target]) {
       token.attrSet('href', '#');
       token.attrSet('data-page', String(target));
       if (target !== env.index) env.edges.add([Math.min(env.index, target), Math.max(env.index, target)].join(','));
@@ -284,16 +284,16 @@ async function buildGraph(app, markdownit, {owner, max}) {
     return self.renderToken(tokens, idx, options);
   };
 
-  const outsideFences = (text, fn) => {
+  const outsideCode = (text, fn) => {
     let fenced = false;
     return text.split('\n').map(line => {
       if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; return line; }
-      return fenced ? line : fn(line);
+      return fenced ? line : line.split(/(`+[^`]*`+)/).map((part, i) => (i % 2 ? part : fn(part))).join('');
     }).join('\n');
   };
-  const wikiLinks = text => outsideFences(text, line => line
+  const wikiLinks = text => outsideCode(text, line => line
     .replace(/!\[\[[^\]]*\]\]/g, '')
-    .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, target, alias) => {
+    .replace(/\[\[([^\]|#]+?)(?:#[^\]|]*)?\\?(?:\|([^\]]*))?\]\]/g, (m, target, alias) => {
       const label = (alias || target).replace(/[[\]]/g, '').trim();
       const found = lookup(target);
       return found === undefined ? label : `[${label}](note:${found})`;
